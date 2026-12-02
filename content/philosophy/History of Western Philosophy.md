@@ -25,3 +25,4 @@ The start of the Hellenistic Period was marked by the death of [[Aristotle]] and
 
 The word *hellenistic* comes from *Hellas*, the Greek word for Greece. Essentially, the Hellenistic Period was the "Greek-like" period where ancient Greek philosophy was spread to the smaller kingdoms.
 
+---
