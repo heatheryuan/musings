@@ -1,5 +1,6 @@
 ---
 title: lemon meringue cake
+date: 2025-10-11
 ---
 
 <div style="text-align:center">
