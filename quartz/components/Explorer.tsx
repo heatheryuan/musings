@@ -17,7 +17,22 @@ const defaultOptions = {
     return node
   },
   sortFn: (a, b) => {
-    const folderOrder = ["retros", "evergreen", "food", "reviews", "curated", "nuggets", "philosophy"]
+    const folderOrder = ["retros", "philosophy"]
+    // notes pinned above the other top-level notes, which are alphabetical
+    const pinnedNotes = ["dinner-at-cheddar's"]
+
+    // top level: sections first, then the flat list of notes
+    if (a.depth === 1 && b.depth === 1 && (a.file || b.file)) {
+      if (!a.file) return -1
+      if (!b.file) return 1
+      const rank = (name: string) => {
+        const i = pinnedNotes.indexOf(name)
+        return i === -1 ? pinnedNotes.length : i
+      }
+      return rank(a.name) - rank(b.name) ||
+             a.displayName.localeCompare(b.displayName, undefined,
+              { numeric: true, sensitivity: "base" })
+    }
 
     if (!a.file && !b.file) {
       return folderOrder.indexOf(a.name) - folderOrder.indexOf(b.name) || 

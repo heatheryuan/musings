@@ -1,6 +1,8 @@
 ---
 title: fit
 date: 2025-12-11
+aliases:
+    - "../nuggets/fit"
 ---
 I spend a lot of time pondering what I'm supposed to be doing with my life (as a 24 year old often does), and it repeatedly comes to my attention that not only do I not know, I **can't** know. So now what? I've resolved that while I can't prepare myself for something I don't know is coming, I can be in the best shape possible to adapt and grow from whatever does.
 

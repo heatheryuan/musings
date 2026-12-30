@@ -1,6 +1,8 @@
 ---
 title: Video Creation
 date: 2025-12-31
+aliases:
+    - "../curated/Video-Creation"
 ---
 #### Hardware
 * Filming - iPhone 16 Pro

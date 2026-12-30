@@ -21,15 +21,15 @@ I'm thinking back through 2025 and I'm just now realizing ... holy shit, so much
 * Cake Picnic Prep
 	* Researched, recipe developed, and baked 4 cakes every weekend leading up to Cake Picnic
 	* Hosted a cake tasting/cafe popup in my apartment each weekend to have my friends taste and rate each cake
-	* Created TikTok videos and wrote recipe blog posts for each cake ([[fig honey walnut cake]], [[lemon meringue cake]], last 2 WIP)
+	* Created TikTok videos and wrote recipe blog posts for each cake (fig honey walnut cake, lemon meringue cake, last 2 WIP)
 * Started taking more dance classes again
 * Had the most healing trip to Copenhagen and Ireland
 	* Reconnected with old friendships after a long time of healing, met new friends who made me laugh and feel at home instantly, sat with the vastness and beauty of the Irish landscape, and, importantly, ate cardamom buns every day in Copenhagen
 * Became interested in philosophy and history
-	* Read and reviewed [[sophie's world]]
+	* Read and reviewed sophie's world
 	* Started my notes archive on the [[History of Western Philosophy]]
 	* Currently reading [At the Existentialist Café](https://en.wikipedia.org/wiki/At_the_Existentialist_Caf%C3%A9)
-* Started [[part I - butter|Cookie Anatomy]] - an exploration into how the composition of a cookie affects its end result
+* Started Cookie Anatomy - an exploration into how the composition of a cookie affects its end result
 
 From 2025, I've learned a lot about the directions that energize me. For this year, I wanted to try setting new year's resolutions again, but now from a different motivation.
 

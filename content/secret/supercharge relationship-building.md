@@ -2,6 +2,8 @@
 title: supercharge relationship-building
 tags:
     - connection
+aliases:
+    - "../nuggets/supercharge-relationship-building"
 ---
 
 I like thinking about how curated environments can induce certain desirable behaviors from people - and one such case is how to create spaces that encourage genuine human connection at seemingly super speeds.
