@@ -195,7 +195,7 @@ const themeWash = `
       el.style.zIndex = 101 + 2 * turn
     }
     try {
-      const spread = wash.animate(
+      wash.animate(
         { maskSize: ["0px 0px", size + "px " + size + "px"],
           maskPosition: [x + "px " + y + "px", x - size / 2 + "px " + (y - size / 2) + "px"] },
         { duration: 1100, easing: "ease-in-out", fill: "forwards" })
@@ -210,7 +210,7 @@ const themeWash = `
       name.forEach(lift)
       all(".page > #quartz-body .sidebar.left").forEach(lift)
       const early = [...name.map((el) => fadeIn(el, 0)), ...nav.map((el, i) => fadeIn(el, i * 70))]
-      await spread.finished
+      await wait(200)
       show()
       // then everything else in horizontal bands, top to bottom, across all three columns
       const parts = all(
@@ -238,6 +238,15 @@ const themeWash = `
       if (--running === 0) latest = 0
     }
   }
+
+  // coming back with the back button: the choice may have changed on the main site meanwhile
+  window.addEventListener("pageshow", () => {
+    const theme = localStorage.getItem("theme")
+    const root = document.documentElement
+    if (!theme || theme === root.getAttribute("saved-theme")) return
+    root.setAttribute("saved-theme", theme)
+    document.dispatchEvent(new CustomEvent("themechange", { detail: { theme } }))
+  })
 
   window.addEventListener(
     "click",
