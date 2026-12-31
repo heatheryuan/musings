@@ -267,6 +267,11 @@ const sideNav = `
       el.querySelector(".nav-toggle")?.setAttribute("aria-expanded", String(open))
     })
     document.documentElement.classList.toggle("nav-open", open)
+    const row = open && document.querySelector(".sidebar.left")
+    if (row) {
+      const bottom = row.getBoundingClientRect().bottom
+      document.documentElement.style.setProperty("--menu-top", bottom + 4 + "px")
+    }
   }
   document.addEventListener("click", (e) => {
     const open = document.documentElement.classList.contains("nav-open")
@@ -289,6 +294,24 @@ const startAtTop = `
   document.addEventListener("nav", () =>
     requestAnimationFrame(() => root.style.removeProperty("scroll-behavior")),
   )
+})()
+`
+
+// phones: line the search icon up with the menu row
+const cornerIcons = `
+(() => {
+  if (window.cornerIcons) return
+  window.cornerIcons = true
+  const place = () => {
+    const root = document.documentElement
+    const box = document.querySelector(".sidebar.left .nav-toggle")?.getBoundingClientRect()
+    if (!box?.height) return root.style.removeProperty("--corner-top")
+    root.style.setProperty("--corner-top", box.top + scrollY + (box.height - 36) / 2 + "px")
+  }
+  addEventListener("resize", place)
+  document.addEventListener("nav", place)
+  document.fonts?.ready.then(place)
+  place()
 })()
 `
 
@@ -456,6 +479,7 @@ config.plugins.transformers.push({
       { script: themeWash, loadTime: "afterDOMReady", contentType: "inline" },
       { script: sideNav, loadTime: "afterDOMReady", contentType: "inline" },
       { script: startAtTop, loadTime: "afterDOMReady", contentType: "inline" },
+      { script: cornerIcons, loadTime: "afterDOMReady", contentType: "inline" },
     ],
   }),
 })

@@ -1254,3 +1254,142 @@ html:root article sup a[data-footnote-ref] {
 .page > #quartz-body .center article > .markdown-preview-view > :first-child img {
   margin-top: 0.5rem;
 }
+
+// phones: the name tops the page, then one row with the menu, "notes." and the
+// corner icons (script in quartz.ts keeps the icons on screen when scrolling)
+@media (max-width: 800px) {
+  .page .page-header .page-title {
+    position: absolute;
+    top: 1rem;
+    left: 0;
+    right: 0;
+    margin: 0;
+    text-align: center;
+  }
+
+  .page > #quartz-body .sidebar.left {
+    align-items: center;
+    padding-top: 5.25rem;
+
+    & .notes-title {
+      margin: 0;
+      line-height: 1;
+    }
+  }
+
+  .page .page-header .darkmode,
+  .page .page-header .search,
+  .page .search .search-container.active .search-space {
+    top: var(--corner-top, 5.5rem);
+  }
+
+  .page .page-header .back-link a {
+    bottom: 0.5rem;
+  }
+
+  .sidenav nav {
+    padding-top: 8.5rem;
+  }
+}
+
+@media (max-width: 800px) {
+  // theme icon where heatheryuan.com has it on phones (same centre), search beside it
+  html:root .page .page-header .darkmode {
+    right: 1.125rem;
+  }
+
+  html:root .page .page-header .search {
+    right: 3.375rem;
+  }
+
+  // the open bar fits between "notes." and the theme icon, so it covers no text;
+  // the results under it may be wider
+  html:root .page .search .search-container.active .search-space {
+    right: 3.375rem;
+    width: min(20rem, calc(100vw - 13.75rem));
+
+    & .search-bar {
+      padding-left: 0.75rem;
+      padding-right: 2.25rem;
+      font-size: 0.8125rem;
+      text-overflow: ellipsis;
+    }
+
+    & .search-layout {
+      width: calc(100vw - 4.5rem);
+      max-width: 20rem;
+    }
+  }
+
+  // the menu opens under the "notes." row, which stays in view
+  .sidenav nav {
+    top: var(--menu-top, 8.75rem);
+    padding-top: 0.5rem;
+  }
+}
+
+// phones, matched to heatheryuan.com: name 24px down, theme icon in the corner
+@media (max-width: 800px) {
+  html:root .page .page-header .page-title {
+    top: 1.5rem;
+  }
+
+  html:root .page > #quartz-body .sidebar.left {
+    padding-top: 4.875rem;
+  }
+
+  html:root .page .page-header .darkmode {
+    top: 0.5rem;
+    right: 0.875rem;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  // search stays in the "notes." row, under the theme icon; once it reaches the
+  // top on scroll it sits to the left of that icon (script in quartz.ts)
+  html:root .page .page-header .search {
+    right: var(--search-right, 1.125rem);
+  }
+
+  html:root .page .search .search-container.active .search-space {
+    right: var(--search-right, 1.125rem);
+    width: min(20rem, calc(100vw - 11.5rem));
+  }
+}
+
+// search matches: a pale wash under dark text, a deep one under light text
+html:root .search .highlight,
+html:root article .text-highlight,
+html:root article .highlight:not(figure *) {
+  background: #e7ebfb;
+  color: inherit;
+}
+
+html:root[saved-theme="dark"] .search .highlight,
+html:root[saved-theme="dark"] article .text-highlight,
+html:root[saved-theme="dark"] article .highlight:not(figure *) {
+  background: #323b52;
+}
+
+// the 404 page has no menu row, so its back link sits where that row would be
+@media (max-width: 800px) {
+  html:root body[data-slug="404"] .page .page-header .back-link a {
+    bottom: -1.25rem;
+  }
+}
+
+// a faint wash on the selected result, so the matches still show on it
+html:root .search .results-container .result-card:is(:hover, :focus, .focus) {
+  background: color-mix(in srgb, var(--lightgray) 35%, var(--light));
+}
+
+// search and theme icons belong to the top of the page and scroll away with it.
+// An open search box stays on screen.
+html:root .page .page-header .darkmode,
+html:root .page .page-header .search {
+  position: absolute;
+}
+
+html:root .page .page-header .search:has(.search-container.active) {
+  position: fixed;
+}
