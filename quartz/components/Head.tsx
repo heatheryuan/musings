@@ -64,6 +64,8 @@ export default (() => {
 
     return (
       <head>
+        {/* the 404 page is served at any depth, so relative links start from the site root */}
+        {fileData.slug === "404" && <base href={`${path.replace(/\/$/, "")}/`} />}
         <title>{title}</title>
         <meta charSet="utf-8" />
         {coreStylesheet && <link rel="preload" href={coreStylesheet} as="style" />}
@@ -126,6 +128,23 @@ export default (() => {
           </>
         )}
 
+        {[
+          "ReenieBeanie.ttf",
+          "web/Manrope-03.woff2",
+          "web/Manrope-05.woff2",
+          "web/NanumMyeongjo-19.woff2",
+          "web/NanumMyeongjo-20.woff2",
+          "web/NanumMyeongjo-32.woff2",
+          "web/NanumMyeongjo-33.woff2",
+        ].map((file) => (
+          <link
+            rel="preload"
+            href={joinSegments(baseDir, `static/fonts/${file}`)}
+            as="font"
+            type={file.endsWith("ttf") ? "font/ttf" : "font/woff2"}
+            crossOrigin="anonymous"
+          />
+        ))}
         <link rel="icon" href={iconPath} />
         {description && <meta name="description" content={description} />}
         <meta name="generator" content="Quartz" />
