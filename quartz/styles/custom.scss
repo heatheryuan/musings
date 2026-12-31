@@ -397,10 +397,6 @@ sup.footnote-ref a,
     margin: 0;
   }
 
-  & .search-preview {
-    display: none;
-  }
-
   & .search-bar,
   & .search-layout {
     pointer-events: auto;
@@ -1357,18 +1353,18 @@ html:root article sup a[data-footnote-ref] {
   }
 }
 
-// search matches: a pale wash under dark text, a deep one under light text
+// search matches: a soft terracotta wash, unlike the blue of links
 html:root .search .highlight,
 html:root article .text-highlight,
 html:root article .highlight:not(figure *) {
-  background: #e7ebfb;
+  background: color-mix(in srgb, var(--warm) 18%, var(--light));
   color: inherit;
 }
 
 html:root[saved-theme="dark"] .search .highlight,
 html:root[saved-theme="dark"] article .text-highlight,
 html:root[saved-theme="dark"] article .highlight:not(figure *) {
-  background: #323b52;
+  background: color-mix(in srgb, var(--warm) 34%, var(--light));
 }
 
 // the 404 page has no menu row, so its back link sits where that row would be
@@ -1392,4 +1388,102 @@ html:root .page .page-header .search {
 
 html:root .page .page-header .search:has(.search-container.active) {
   position: fixed;
+}
+
+// desktop: a preview of the selected result, to the left of the list
+@media (min-width: 801px) {
+  html:root .page .search .search-container.active .search-space.display-results > .search-preview {
+    display: block !important;
+    position: absolute;
+    top: 5.4375rem; // level with the list, under the name
+    left: auto;
+    right: 100%;
+    box-sizing: border-box;
+    width: min(28rem, calc(100vw - 28rem));
+    height: min(60vh, 26rem);
+    overflow: hidden;
+    border: 1px solid var(--lightgray);
+    border-radius: 1.5rem;
+    background: var(--light);
+    box-shadow: none;
+    pointer-events: auto;
+    animation: search-fade 0.12s both;
+  }
+
+  html:root .page .search .search-container.active.closing .search-preview {
+    animation: search-fade 0.15s ease-in reverse forwards;
+  }
+}
+
+// a smaller magnifier, the same size in the button and in the open bar
+html:root .page .page-header .search > .search-button svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+html:root .page .search .search-container.active .search-space .search-bar {
+  background-size: 1.25rem;
+  background-position: right 0.75rem center;
+}
+
+@media (max-width: 800px) {
+  html:root .page .search .search-container.active .search-space .search-bar {
+    background-position: right 0.5rem center;
+  }
+}
+
+// the preview opens scrolled to the first match: leave room above it
+html:root .search .search-preview > .preview-container .highlight {
+  scroll-margin-top: 6rem;
+}
+
+// keep the selected row inside the list's rounded corners
+html:root .search .search-container.active .search-layout {
+  overflow: hidden;
+}
+
+// preview and results read as one panel, split by a single line
+@media (min-width: 801px) {
+  html:root .page .search .search-container.active .search-space.display-results > .search-preview {
+    height: min(60vh, 26rem);
+    border-right: 0;
+    border-radius: 1.5rem 0 0 1.5rem;
+  }
+
+  html:root .page .search .search-container.active .search-space.display-results .search-layout {
+    box-sizing: border-box;
+    height: min(60vh, 26rem);
+    border-radius: 0 1.5rem 1.5rem 0;
+  }
+}
+
+// no scroll bars anywhere; everything still scrolls
+html,
+html * {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+html *::-webkit-scrollbar {
+  display: none !important;
+}
+
+// closing: the preview leaves together with the list. (Needs its own keyframes,
+// and to outrank the rule that shows the preview.)
+@media (min-width: 801px) {
+  html:root .page .search .search-container.active.closing .search-space.display-results > .search-preview {
+    animation: search-gone 0.15s ease-in forwards;
+  }
+}
+
+@keyframes search-gone {
+  to {
+    opacity: 0;
+  }
+}
+
+// the list had the same problem the other way: it vanished at once
+html:root .page .search .search-container.active.closing .search-space .search-layout {
+  animation: search-gone 0.15s ease-in forwards;
 }

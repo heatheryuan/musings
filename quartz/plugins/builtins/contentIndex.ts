@@ -1,6 +1,7 @@
 import { isOffline, OFFLINE_CONTENT_INDEX_GLOBAL } from "../../util/offline"
 import path from "node:path"
 import fs from "node:fs/promises"
+import { existsSync } from "node:fs"
 import { Root } from "hast"
 import { toHtml } from "hast-util-to-html"
 import { styleText } from "util"
@@ -329,7 +330,15 @@ export const ContentIndex: QuartzEmitterPlugin<ContentIndexConfig> = (userOpts) 
         ),
       )
     }
-    const serialized = serializeContentIndex(index)
+    // search reads this file: leave out the generated folder and tag listings,
+    // which are index pages with no note of their own
+    const notes = new Map(
+      Array.from(index).filter(
+        ([slug, { filePath }]) =>
+          !slug.endsWith("/index") || existsSync(path.join(ctx.argv.directory, filePath ?? "")),
+      ),
+    )
+    const serialized = serializeContentIndex(notes)
     outputs.push(await write(ctx, joinSegments("static", "contentIndex"), ".json", serialized))
     if (isOffline(ctx.argv)) {
       // offline builds load it with a <script> (util/offline.ts)

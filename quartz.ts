@@ -315,6 +315,64 @@ const cornerIcons = `
 })()
 `
 
+// Where the search preview opens. The plugin fills it, then scrolls to a match a
+// frame later, which flashes. So set the position as soon as it is filled, and
+// show the page from its title when the match is near the top anyway.
+const previewFromTop = `
+(() => {
+  if (window.previewFromTop) return
+  window.previewFromTop = true
+  const native = Object.getOwnPropertyDescriptor(Element.prototype, "scrollTop")
+  // value is the plugin's choice: 50px above the match
+  const choose = (box, value) => (value + 50 < box.clientHeight * 0.75 ? 0 : value)
+  const settle = (box) => {
+    if (!Object.hasOwn(box, "scrollTop")) {
+      Object.defineProperty(box, "scrollTop", {
+        configurable: true,
+        get: () => native.get.call(box),
+        set: (value) => native.set.call(box, choose(box, value)),
+      })
+    }
+    // the same match the plugin picks: the longest one
+    const mark = [...box.getElementsByClassName("highlight")].sort(
+      (a, b) => b.innerHTML.length - a.innerHTML.length,
+    )[0]
+    if (!mark) return
+    let top = 0
+    for (let el = mark; el && el !== box; el = el.offsetParent) top += el.offsetTop
+    box.scrollTop = Math.max(0, top - 50)
+  }
+  new MutationObserver((changes) => {
+    for (const change of changes) {
+      const box = change.target.closest?.(".search-preview")?.querySelector(".preview-container")
+      if (box) return settle(box)
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true })
+})()
+`
+
+// fetch the pages behind the search results ahead of time, so previews are ready
+const prefetchResults = `
+(() => {
+  if (window.prefetchResults) return
+  window.prefetchResults = true
+  const seen = new Set()
+  let timer
+  new MutationObserver(() => {
+    clearTimeout(timer)
+    timer = setTimeout(() => {
+      if (!matchMedia("(min-width: 801px)").matches) return
+      for (const card of [...document.querySelectorAll(".search a.result-card[href]")].slice(0, 8)) {
+        const url = card.href.split("#")[0].split("?")[0]
+        if (seen.has(url)) continue
+        seen.add(url)
+        fetch(url).catch(() => seen.delete(url))
+      }
+    }, 200)
+  }).observe(document.documentElement, { childList: true, subtree: true })
+})()
+`
+
 const goBack = `
 (() => {
   if (window.siteTrail) return
@@ -480,6 +538,8 @@ config.plugins.transformers.push({
       { script: sideNav, loadTime: "afterDOMReady", contentType: "inline" },
       { script: startAtTop, loadTime: "afterDOMReady", contentType: "inline" },
       { script: cornerIcons, loadTime: "afterDOMReady", contentType: "inline" },
+      { script: previewFromTop, loadTime: "afterDOMReady", contentType: "inline" },
+      { script: prefetchResults, loadTime: "afterDOMReady", contentType: "inline" },
     ],
   }),
 })

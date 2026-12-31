@@ -393,6 +393,11 @@ export const ComponentResources: QuartzEmitterPlugin = () => {
       )
       const stylesheet = `@layer quartz-base {\n${quartzBase}\n}\n${customStyles}`
 
+      // the search plugin waits 150ms before filling its preview, with no option
+      // to change it
+      componentResources.afterDOMLoaded = componentResources.afterDOMLoaded.map((script) =>
+        script.replace(/setTimeout\(\(\)=>(\w+)\((\w+)\),150\)/, "setTimeout(()=>$1($2),30)"),
+      )
       const prescript = await joinScripts(componentResources.beforeDOMLoaded)
 
       let postscript: string
