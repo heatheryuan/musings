@@ -1487,3 +1487,106 @@ html *::-webkit-scrollbar {
 html:root .page .search .search-container.active.closing .search-space .search-layout {
   animation: search-gone 0.15s ease-in forwards;
 }
+
+// phones: search takes the full width at the top, results first, preview under them
+@media (max-width: 800px) {
+  html:root .page .search .search-container.active .search-space {
+    position: fixed;
+    top: calc(var(--view-top, 0px) + 0.5rem);
+    left: 0.75rem;
+    right: 0.75rem;
+    width: auto;
+    height: calc(var(--view-height, 100dvh) - 1rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    & > .search-prompt {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      min-height: 0;
+      max-height: 100%;
+    }
+
+    // 16px or more, or iPhones zoom in on the box
+    & .search-bar {
+      flex: none;
+      font-size: 1rem;
+      margin: 0;
+    }
+
+    & .search-layout {
+      width: 100%;
+      min-height: 0;
+      max-height: none;
+      align-items: stretch;
+      box-sizing: border-box;
+
+      & .results-container {
+        align-self: stretch;
+        width: auto;
+        flex: 1 1 auto;
+        min-height: 0;
+        max-height: none;
+        overscroll-behavior: contain;
+      }
+    }
+
+    & .result-card p {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+    }
+
+    &.display-results {
+      & > .search-prompt {
+        max-height: 55%;
+      }
+
+      & > .search-preview {
+        position: static;
+        padding: 0;
+        order: 2;
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        height: auto;
+        box-sizing: border-box;
+        pointer-events: auto;
+
+        & > .preview-container {
+          padding: 0 1rem;
+          overscroll-behavior: contain;
+        }
+      }
+    }
+  }
+
+  // the open panel has its own magnifier
+  html:root .page .page-header .search:has(.search-container.active) > .search-button {
+    visibility: hidden;
+  }
+
+  html:root .page .search .search-container.active .search-space > .search-prompt > .search-layout.display-results,
+  html:root .page .search .search-container.active .search-space > .search-prompt > .search-layout {
+    width: 100%;
+    max-width: none;
+  }
+
+  // dim the page behind, so only the search is in view
+  html:root .page .search .search-container.active {
+    background: color-mix(in srgb, var(--light) 94%, transparent);
+  }
+
+  // the name must sit above the menu column, or taps never reach it
+  .page .page-header .page-title {
+    z-index: 5;
+    pointer-events: none;
+
+    & a {
+      pointer-events: auto;
+    }
+  }
+}

@@ -22,7 +22,7 @@ const searchClose = `
   window.siteSearch = true
   const box = () => document.querySelector(".search .search-container")
   const isOpen = () => box()?.classList.contains("active")
-  const inside = (el) => el?.closest?.(".search .search-bar, .search .search-layout")
+  const inside = (el) => el?.closest?.(".search .search-bar, .search .search-layout, .search .search-preview")
 
   const close = () => {
     const container = box()
@@ -34,6 +34,58 @@ const searchClose = `
       document.activeElement?.blur()
     }, 250)
   }
+
+  // phones: the panel fits the part of the screen the keyboard leaves free
+  const view = window.visualViewport
+  const fit = () => {
+    document.documentElement.style.setProperty("--view-height", view.height + "px")
+    document.documentElement.style.setProperty("--view-top", view.offsetTop + "px")
+  }
+  if (view) {
+    view.addEventListener("resize", fit)
+    view.addEventListener("scroll", fit)
+    fit()
+  }
+  // the search plugin forces its preview off on phones; only an inline style outranks that
+  const showPreview = () => {
+    const preview = document.querySelector(".search .search-preview")
+    if (!preview) return
+    const show =
+      matchMedia("(max-width: 800px)").matches &&
+      preview.parentElement.classList.contains("display-results")
+    if (show) preview.style.setProperty("display", "block", "important")
+    else preview.style.removeProperty("display")
+  }
+  new MutationObserver(showPreview).observe(document.documentElement, {
+    subtree: true,
+    attributeFilter: ["class"],
+  })
+  addEventListener("resize", showPreview)
+  // scrolling the results puts the keyboard away, and the preview follows the top result
+  const results = (el) => el?.closest?.(".search .results-container")
+  document.addEventListener(
+    "touchmove",
+    (e) => {
+      if (results(e.target)) document.activeElement?.blur()
+    },
+    { passive: true },
+  )
+  document.addEventListener(
+    "scroll",
+    (e) => {
+      const list = results(e.target)
+      if (!list || !matchMedia("(max-width: 800px)").matches) return
+      const cards = [...list.querySelectorAll(".result-card:not(.no-match)")]
+      const edge = list.getBoundingClientRect().top
+      const atEnd = list.scrollTop + list.clientHeight >= list.scrollHeight - 2
+      const card = atEnd
+        ? cards.at(-1)
+        : cards.find((c) => c.getBoundingClientRect().top + c.offsetHeight / 2 > edge)
+      if (card && !card.classList.contains("focus"))
+        card.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }))
+    },
+    true,
+  )
 
   document.addEventListener("pointerdown", (e) => {
     if (!isOpen()) return
